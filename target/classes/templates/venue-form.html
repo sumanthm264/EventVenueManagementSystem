@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Venue Form</title>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-4">
+    <h2>Venue Form</h2>
+    <a class="btn btn-secondary mb-3" th:href="@{/venues/all}">Back</a>
+
+    <form th:object="${venue}"
+          th:action="${venue.venueId} == null ? @{/venues/add} : @{'/venues/edit/' + ${venue.venueId}}"
+          method="post">
+        <div class="mb-3">
+            <label class="form-label">Venue Name</label>
+            <input class="form-control" th:field="*{venueName}" required/>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Location</label>
+            <input class="form-control" th:field="*{location}" required/>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Capacity</label>
+            <input class="form-control" type="number" th:field="*{capacity}" required/>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Price Per Day</label>
+            <input class="form-control" type="number" step="0.01" th:field="*{pricePerDay}" required/>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Status</label>
+            <select class="form-select" th:field="*{status}">
+                <option th:each="s : ${statuses}" th:value="${s}" th:text="${s}"></option>
+            </select>
+        </div>
+        <button class="btn btn-primary" type="submit">Save</button>
+    </form>
+</div>
+</body>
+</html>
